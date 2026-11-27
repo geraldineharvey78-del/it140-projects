@@ -7,19 +7,46 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+START move
+    INPUT current_room
+    INPUT inventory
+    INPUT game_over
+IF game_over = FALSE THEN
+        OUTPUT "You are currently in " + current_room
+        OUTPUT "Enter a direction: north, south, east, or west."
+        INPUT direction
+        SET direction = lowercase(direction)
 
-# TODO 2: Prompt for and receive the player's movement command.
+IF direction = "north" OR direction = "south"
+           OR direction = "east" OR direction = "west" THEN
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+            IF direction exists in room_connections[current_room] THEN
+                SET next_room = room_connections[current_room][direction]
+                SET current_room = next_room
+                OUTPUT "You moved " + direction + "."
+                OUTPUT "You are now in " + current_room
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+                IF current_room = "Principal's Office" THEN
+                    IF number of items in inventory = 6 THEN
+                        OUTPUT "You collected every supply! You win!"
+                    ELSE
+                        OUTPUT "The Mischievous Principal caught you!"
+                        OUTPUT "You entered before collecting all supplies. You lose."
+                    END IF
+                    SET game_over = TRUE
+                END IF
+            ELSE
+                OUTPUT "You cannot go " + direction + " from this room."
+                OUTPUT "Your location has not changed."
+            END IF
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+        ELSE
+            OUTPUT "Invalid direction. Enter north, south, east, or west."
+            OUTPUT "Your location has not changed."
+        END IF
+    END IF
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+    # The main gameplay loop repeats this movement process or accepts
+    # another command until game_over becomes TRUE.
+END move
+END move
