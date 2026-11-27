@@ -7,25 +7,26 @@
 
 **Theme:**
 
-TODO: Name and briefly describe your game's theme.
+Game title: The Missing Teacher's Supplies
+
+Objective: Explore the school, collect six missing teaching supplies, and avoid the principal's office until all six items have been collected.
 
 **Storyline:**
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
+The game settings is in a school. The main objective of the game is locate the missing teacher supplies. The player has to go thru the school to different classrooms to locate the missing teacher supplies. They have to collect all 6 items before making it to the mean old principle office. 
 
 ## Rooms
 
 Project One requires a minimum of eight rooms.
 
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
+1. Main Entrance
+2. Classroom 101
+3. Library
+4. Computer Lab
+5. Art Room
+6. Science Lab
+7. Teacher's Lounge
+8. Principle's office
 
 Add more rooms if your design needs them.
 
@@ -34,19 +35,20 @@ Add more rooms if your design needs them.
 With the minimum eight-room design, Project One requires at least six items.
 Every room except the start room and villain room must contain one item.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
+1. Textbooks
+2. Reading Books
+3. Laptop
+4. Paint Supplies
+5. Science Kit
+6. Lesson Planner
 
 If you add rooms beyond the minimum, add an item for every additional room
 except the start room and villain room.
 
 ## Villain
 
-TODO: Identify and briefly describe the villain.
+The Mischievous Principle 
+He is big and mean if you make to his office without all the items then he blow the top of head off and you have start all over again. He wants all the items in hand to have the meeting before school starts.
 
 ## Storyboard and Map Check
 
