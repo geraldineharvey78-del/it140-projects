@@ -8,24 +8,40 @@
 # keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
 
 START get_item
+    INPUT current_room
+    INPUT room_items
+    INPUT inventory
+    INPUT game_over
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    IF game_over = FALSE THEN
+        IF room_items[current_room] is not empty THEN
+            OUTPUT "The item in this room is: " + room_items[current_room]
+            OUTPUT "Enter GET followed by the item name."
+            INPUT requested_item
+            SET requested_item = remove GET command and extra spaces
+            SET requested_item = lowercase(requested_item)
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+            IF requested_item = lowercase(room_items[current_room]) THEN
+                IF room_items[current_room] is not already collected THEN
+                    ADD room_items[current_room] to inventory
+                    SET room_items[current_room] = empty
+                    OUTPUT "You collected " + requested_item + "."
+                    OUTPUT "Your inventory now contains " + inventory
+                ELSE
+                    OUTPUT "You already collected the item in this room."
+                END IF
+            ELSE
+                OUTPUT "That item is not in this room."
+                OUTPUT "No item was added to your inventory."
+            END IF
+        ELSE
+            OUTPUT "There is no item to collect in this room."
+            OUTPUT "Move to another room to find a supply."
+        END IF
+    END IF
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
-
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
-
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
-
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
-
+    # Return to the main gameplay loop so the player can move or collect
+    # another item. The game ends only when the win/loss condition is met.
 END get_item
 
 
